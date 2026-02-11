@@ -59,6 +59,7 @@ const PROJECTS = [
   },
 ];
 
+
 export default function ProjectsPage() {
     const pathname = usePathname();
   return (

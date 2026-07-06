@@ -90,55 +90,48 @@ export default function Home() {
           {/* About */}
           <div className="space-y-6">
             <div>
-              <h2 className="text-xs font-semibold tracking-[0.35em] text-neutral-700">
+              <h2 className="text-sm font-semibold tracking-[0.35em] text-neutral-700">
                 ABOUT ME
               </h2>
 
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-neutral-800">
-                I’m a CS student at UTSC with a Statistics major. I like building
-                practical software that’s clean, reliable, and easy to maintain.
-                Recently, I’ve been working on open-source frontend features,
-                system-level projects, and architecture-heavy team work.
-              </p>
-
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-neutral-800">
-                <li>Open-source: Apache Superset (TypeScript/React)</li>
-                <li>Systems: Pintos file system (inodes, directories, sync)</li>
-                <li>Architecture: healthtech platform (OAuth2 PKCE, data design)</li>
-                <li>Currently looking for new-grad / internship roles</li>
-              </ul>
+              <div className="mt-4 max-w-2xl space-y-4 text-sm leading-7 text-neutral-800">
+                <p>
+                  I’m a recent graduate from the University of Toronto Scarborough, where I studied Computer Science in the Software Engineering Stream and Statistics.
+                </p>
+                <p>
+                  My interests are in software engineering, QA automation, and building reliable systems. Through internships, open-source work, and academic projects, I’ve worked with Java, Python, JavaScript/TypeScript, React, Playwright, Azure DevOps, MongoDB, SQL, and CI/CD pipelines.
+                </p>
+                <p>
+                  Currently, I’m looking for new graduate opportunities in software engineering, QA automation, and related technical roles.
+                </p>
+              </div>
             </div>
 
             {/* Education */}
             <section className="mt-10">
               <div className="mb-4 border-t border-neutral-400" />
-              <h2 className="text-xs font-semibold tracking-[0.35em] text-neutral-700">
+              <h2 className="text-sm font-semibold tracking-[0.35em] text-neutral-700">
                 EDUCATION
-                
               </h2>
 
-              {/* <div className="rounded-2xl border border-neutral-300 bg-white/70 p-5 backdrop-blur"> */}
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <p className="font-medium">
-                      University of Toronto — Honors Bachelor of Science
-                    </p>
-                    <p className="text-sm text-neutral-700">
-                      Computer Science Specialist (Software Engineering Stream, Co-op) ·
-                      Statistics Major
-                    </p>
-                  </div>
-                  <p className="text-sm text-neutral-600">
-                    Sep 2021 – Apr 2026
+              <div className="mt-4 max-w-2xl space-y-2 text-sm leading-7 text-neutral-800">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <p className="font-semibold">
+                    University of Toronto Scarborough
+                  </p>
+                  <p className="shrink-0 text-neutral-700 sm:text-right">
+                    September 2021 - May 2026
                   </p>
                 </div>
-
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-neutral-700">
-                  <li>Entrance Scholarship recipient</li>
-                  <li>UTSC Dean’s List</li>
-                  <li>Cumulative GPA: 3.77</li>
-                </ul>
-              {/* </div> */}
+                <p>
+                  Honours Bachelor of Science, High Distinction — Specialist in
+                  Computer Science (Software Engineering Stream, Co-op); Major
+                  in Statistics
+                </p>
+                <p className="text-neutral-700">
+                  Dean’s List | Entrance Scholarship
+                </p>
+              </div>
             </section>
             {/* Contact */}
             <section className="mt-10">

@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { EXPERIENCES } from "./experiences";
 
 const NAV = [
   { label: "Home", href: "/" },
@@ -9,32 +10,9 @@ const NAV = [
   { label: "Projects", href: "/project" },
 ];
 
-const EXPERIENCES = [
-  {
-    org: "Ontario Public Service",
-    role: "Junior Technical Analyst",
-    dates: "September 2025 - December 2025",
-    bullets: [
-      "Built automated end-to-end tests for internal web applications using Playwright (TypeScript).",
-      "Developed and maintained test scripts covering user login, filter selections, form validation, and Excel import/export flows.",
-      "Performed accessibility testing to support WCAG compliance and improve usability.",
-      "Collaborated with QA and development teams to identify defects and document test cases.",
-    ],
-  },
-  {
-    org: "Ministry of Education",
-    role: "I&IT QA Analyst",
-    dates: "September 2023 - April 2024",
-    bullets: [
-      "Configured and managed Azure DevOps pipelines to automate release and deployment to virtual machines, triggered by Bitbucket commits, supporting CI/CD workflows.",
-      "Debugged and completed features in the AIDA web application, enabling item listing uploads from selected categories stored in MongoDB (Java).",
-      "Integrated Azure Active Directory (AD) authentication into an automated testing tool to securely log in to internal search systems.",
-    ],
-  },
-];
-
 export default function WorkPage() {
-    const pathname = usePathname();
+  const pathname = usePathname();
+
   return (
     <main className="min-h-screen bg-neutral-200 px-4 py-10 text-neutral-900 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-10">
@@ -109,30 +87,39 @@ export default function WorkPage() {
 
         {/* Timeline list */}
         <section className="space-y-6">
-          {EXPERIENCES.map((exp) => (
-            <article
-              key={`${exp.org}-${exp.role}`}
-              className="rounded-2xl border border-neutral-300 bg-white/70 p-6 backdrop-blur"
-            >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h2 className="text-lg font-semibold">
-                    {exp.org} —{" "}
-                    <span className="font-medium">{exp.role}</span>
-                  </h2>
-                </div>
-                <div className="text-sm text-neutral-600 sm:text-right">
-                  {exp.dates}
-                </div>
-              </div>
+          {EXPERIENCES.map((exp) => {
+            const visibleBullets = exp.bullets.slice(0, 2);
 
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-neutral-800">
-                {exp.bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+            return (
+              <article
+                key={exp.slug}
+                className="rounded-2xl border border-neutral-300 bg-white/70 p-6 backdrop-blur"
+              >
+                <div className="space-y-1">
+                  <h2 className="text-lg font-semibold leading-snug">
+                    {exp.org}
+                  </h2>
+                  <p className="text-base text-neutral-800">{exp.role}</p>
+                  <div className="text-sm text-neutral-600">
+                    {exp.dates}
+                  </div>
+                </div>
+
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-neutral-800">
+                  {visibleBullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+
+                <Link
+                  href={`/work/${exp.slug}`}
+                  className="mt-4 inline-flex rounded-xl border border-neutral-400 bg-neutral-100 px-4 py-2 text-sm transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-500 focus:ring-offset-2 focus:ring-offset-white"
+                >
+                  Read more
+                </Link>
+              </article>
+            );
+          })}
         </section>
 
         {/* Footer
